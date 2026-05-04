@@ -1,0 +1,105 @@
+{
+  "trace_id": "bea80d07-72c",
+  "task_id": "req_009",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-011"
+      },
+      {
+        "id": "COM-012"
+      },
+      {
+        "id": "COM-013"
+      },
+      {
+        "id": "COM-014"
+      },
+      {
+        "id": "COM-015"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Companies applying for Pioneer Status must:\nBe engaged in promoted activities listed in the Promotion of Investments Act 1986.\nAchieve at least 30% Malaysian equity ownership for manufacturing project"
+      },
+      "timestamp": "2026-05-04T00:21:11.793393",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Companies applying for Pioneer Status must:\nBe engaged in promoted activities listed in the Promotion of Investments Act 1986.\nAchieve at least 30% Malaysian equity ownership for manufacturing project"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-011"
+            },
+            {
+              "id": "COM-012"
+            },
+            {
+              "id": "COM-013"
+            },
+            {
+              "id": "COM-014"
+            },
+            {
+              "id": "COM-015"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.793397",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_009",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-011\", \"COM-012\", \"COM-013\", \"COM-014\", \"COM-015\"], \"actual_ids\": [\"COM-011\", \"COM-012\", \"COM-013\", \"COM-014\", \"COM-015\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.793417",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.793390",
+  "metadata": {}
+}

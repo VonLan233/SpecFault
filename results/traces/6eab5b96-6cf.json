@@ -1,0 +1,105 @@
+{
+  "trace_id": "6eab5b96-6cf",
+  "task_id": "req_027",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-091"
+      },
+      {
+        "id": "REQ-092"
+      },
+      {
+        "id": "REQ-093"
+      },
+      {
+        "id": "REQ-094"
+      },
+      {
+        "id": "REQ-095"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "All data at rest must be encrypted using AES-256.\nData in transit must use TLS 1.3 or higher.\nEncryption keys must be managed through a Hardware Security Module (HSM).\nKey rotation must occur automati"
+      },
+      "timestamp": "2026-05-04T00:21:11.818005",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "All data at rest must be encrypted using AES-256.\nData in transit must use TLS 1.3 or higher.\nEncryption keys must be managed through a Hardware Security Module (HSM).\nKey rotation must occur automati"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-091"
+            },
+            {
+              "id": "REQ-092"
+            },
+            {
+              "id": "REQ-093"
+            },
+            {
+              "id": "REQ-094"
+            },
+            {
+              "id": "REQ-095"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.818009",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_027",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-091\", \"REQ-092\", \"REQ-093\", \"REQ-094\", \"REQ-095\"], \"actual_ids\": [\"REQ-091\", \"REQ-092\", \"REQ-093\", \"REQ-094\", \"REQ-095\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.818041",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.818000",
+  "metadata": {}
+}

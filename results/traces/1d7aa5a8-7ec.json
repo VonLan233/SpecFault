@@ -1,0 +1,105 @@
+{
+  "trace_id": "1d7aa5a8-7ec",
+  "task_id": "req_014",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-046"
+      },
+      {
+        "id": "REQ-047"
+      },
+      {
+        "id": "REQ-048"
+      },
+      {
+        "id": "REQ-049"
+      },
+      {
+        "id": "REQ-050"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "The web aopplicatdio must b ful1e cre5ponGFsivGeI hn moblaBevYs.EAll cove yfuntidality ms YokQo screens aB smllaq 32Ox widpth.UTPoujch targets rnustbe at least 4QA4x44 pieels.x\nThEte pp1ication mst pa"
+      },
+      "timestamp": "2026-05-04T00:21:11.799920",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The web aopplicatdio must b ful1e cre5ponGFsivGeI hn moblaBevYs.EAll cove yfuntidality ms YokQo screens aB smllaq 32Ox widpth.UTPoujch targets rnustbe at least 4QA4x44 pieels.x\nThEte pp1ication mst pa"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-046"
+            },
+            {
+              "id": "REQ-047"
+            },
+            {
+              "id": "REQ-048"
+            },
+            {
+              "id": "REQ-049"
+            },
+            {
+              "id": "REQ-050"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.799923",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_014",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"], \"actual_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.799948",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.799917",
+  "metadata": {}
+}

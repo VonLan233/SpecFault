@@ -1,0 +1,105 @@
+{
+  "trace_id": "2f96e2e3-638",
+  "task_id": "req_008",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-026"
+      },
+      {
+        "id": "REQ-027"
+      },
+      {
+        "id": "REQ-028"
+      },
+      {
+        "id": "REQ-029"
+      },
+      {
+        "id": "REQ-030"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Obsolete: This feature required Flash Player. Modern browsers no longer support Flash.\nThe system must send email notifications for critical events.\nNotifications must be delivered within 60 seconds o"
+      },
+      "timestamp": "2026-05-04T00:21:11.791686",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Obsolete: This feature required Flash Player. Modern browsers no longer support Flash.\nThe system must send email notifications for critical events.\nNotifications must be delivered within 60 seconds o"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-026"
+            },
+            {
+              "id": "REQ-027"
+            },
+            {
+              "id": "REQ-028"
+            },
+            {
+              "id": "REQ-029"
+            },
+            {
+              "id": "REQ-030"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.791689",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_008",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-026\", \"REQ-027\", \"REQ-028\", \"REQ-029\", \"REQ-030\"], \"actual_ids\": [\"REQ-026\", \"REQ-027\", \"REQ-028\", \"REQ-029\", \"REQ-030\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.791708",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.791684",
+  "metadata": {}
+}

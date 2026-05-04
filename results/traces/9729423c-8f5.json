@@ -1,0 +1,105 @@
+{
+  "trace_id": "9729423c-8f5",
+  "task_id": "req_007",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-021"
+      },
+      {
+        "id": "REQ-022"
+      },
+      {
+        "id": "REQ-023"
+      },
+      {
+        "id": "REQ-024"
+      },
+      {
+        "id": "REQ-025"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "Users must be able to upload files up to 100MB in size.\nSupported formats are PDF, DOCX, PNG, and JPG.\nUploaded files must be scanned for malware before storage.\nFiles must be stored in S3 with server"
+      },
+      "timestamp": "2026-05-04T00:21:11.790413",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Users must be able to upload files up to 100MB in size.\nSupported formats are PDF, DOCX, PNG, and JPG.\nUploaded files must be scanned for malware before storage.\nFiles must be stored in S3 with server"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-021"
+            },
+            {
+              "id": "REQ-022"
+            },
+            {
+              "id": "REQ-023"
+            },
+            {
+              "id": "REQ-024"
+            },
+            {
+              "id": "REQ-025"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.790416",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_007",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-021\", \"REQ-022\", \"REQ-023\", \"REQ-024\", \"REQ-025\"], \"actual_ids\": [\"REQ-021\", \"REQ-022\", \"REQ-023\", \"REQ-024\", \"REQ-025\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.790435",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.790410",
+  "metadata": {}
+}

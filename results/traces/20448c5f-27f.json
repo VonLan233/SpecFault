@@ -1,0 +1,105 @@
+{
+  "trace_id": "20448c5f-27f",
+  "task_id": "req_017",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-056"
+      },
+      {
+        "id": "REQ-057"
+      },
+      {
+        "id": "REQ-058"
+      },
+      {
+        "id": "REQ-059"
+      },
+      {
+        "id": "REQ-060"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "Ghe xplicaLyon muVst comTly wdihnhp WCG .1 Level AA standarids.\nj4ll imges musCt haveU dRbescripti lt text.\neyboard naigatEFn rnZt e fully suppoP foJzall int6ractivTe elements.2Co1rrX ftratst aatiods "
+      },
+      "timestamp": "2026-05-04T00:21:11.803216",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Ghe xplicaLyon muVst comTly wdihnhp WCG .1 Level AA standarids.\nj4ll imges musCt haveU dRbescripti lt text.\neyboard naigatEFn rnZt e fully suppoP foJzall int6ractivTe elements.2Co1rrX ftratst aatiods "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-056"
+            },
+            {
+              "id": "REQ-057"
+            },
+            {
+              "id": "REQ-058"
+            },
+            {
+              "id": "REQ-059"
+            },
+            {
+              "id": "REQ-060"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.803220",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_017",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-056\", \"REQ-057\", \"REQ-058\", \"REQ-059\", \"REQ-060\"], \"actual_ids\": [\"REQ-056\", \"REQ-057\", \"REQ-058\", \"REQ-059\", \"REQ-060\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.803242",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.803213",
+  "metadata": {}
+}

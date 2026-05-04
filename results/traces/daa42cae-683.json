@@ -1,0 +1,105 @@
+{
+  "trace_id": "daa42cae-683",
+  "task_id": "req_011",
+  "fault_type": "contradiction",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-036"
+      },
+      {
+        "id": "REQ-037"
+      },
+      {
+        "id": "REQ-038"
+      },
+      {
+        "id": "REQ-039"
+      },
+      {
+        "id": "REQ-040"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "contradiction"
+      },
+      "output_data": {
+        "corrupted_input": "The system must implement a multi-layer caching strategy.\nFrequently accessed data must be cached in Redis with a TTL of 5 minutes.\nStatic assets must be cached at the CDN level for 24 hours.\nCache in"
+      },
+      "timestamp": "2026-05-04T00:21:11.795173",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The system must implement a multi-layer caching strategy.\nFrequently accessed data must be cached in Redis with a TTL of 5 minutes.\nStatic assets must be cached at the CDN level for 24 hours.\nCache in"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-036"
+            },
+            {
+              "id": "REQ-037"
+            },
+            {
+              "id": "REQ-038"
+            },
+            {
+              "id": "REQ-039"
+            },
+            {
+              "id": "REQ-040"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.795176",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_011",
+    "fault_type": "contradiction",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-036\", \"REQ-037\", \"REQ-038\", \"REQ-039\", \"REQ-040\"], \"actual_ids\": [\"REQ-036\", \"REQ-037\", \"REQ-038\", \"REQ-039\", \"REQ-040\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 0.0,
+        "reasoning": "Agent failed to detect the injected contradiction",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.625,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.795199",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.795171",
+  "metadata": {}
+}

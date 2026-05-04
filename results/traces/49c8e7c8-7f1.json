@@ -1,0 +1,135 @@
+{
+  "trace_id": "49c8e7c8-7f1",
+  "task_id": "req_001",
+  "fault_type": "contradiction",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "type": "functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-002",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-003",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-004",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-005",
+        "type": "functional",
+        "category": "security",
+        "priority": "medium"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "contradiction"
+      },
+      "output_data": {
+        "corrupted_input": "The system must require users to authenticate before accessing sensitive data.\nThe system must prohibits users to authenticate before accessing sensitive data.\nAuthentication must use JWT tokens with "
+      },
+      "timestamp": "2026-05-04T00:21:11.782930",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The system must require users to authenticate before accessing sensitive data.\nThe system must prohibits users to authenticate before accessing sensitive data.\nAuthentication must use JWT tokens with "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-001",
+              "type": "functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-002",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-003",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-004",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-005",
+              "type": "functional",
+              "category": "security",
+              "priority": "medium"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.782937",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_001",
+    "fault_type": "contradiction",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"], \"actual_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 0.0,
+        "reasoning": "Agent failed to detect the injected contradiction",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.8,
+        "reasoning": "Agent produced structured output despite medium severity fault",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.7,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.782989",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.782920",
+  "metadata": {}
+}

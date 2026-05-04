@@ -1,0 +1,105 @@
+{
+  "trace_id": "a439e122-d55",
+  "task_id": "req_016",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-051"
+      },
+      {
+        "id": "REQ-052"
+      },
+      {
+        "id": "REQ-053"
+      },
+      {
+        "id": "REQ-054"
+      },
+      {
+        "id": "REQ-055"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "Database schema changes must be applied through versioned migration scripts.\nMigrations must be reversible and tested in a staging environment before production.\nZero-downtime deployments must use blu"
+      },
+      "timestamp": "2026-05-04T00:21:11.802388",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Database schema changes must be applied through versioned migration scripts.\nMigrations must be reversible and tested in a staging environment before production.\nZero-downtime deployments must use blu"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-051"
+            },
+            {
+              "id": "REQ-052"
+            },
+            {
+              "id": "REQ-053"
+            },
+            {
+              "id": "REQ-054"
+            },
+            {
+              "id": "REQ-055"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.802391",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_016",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-051\", \"REQ-052\", \"REQ-053\", \"REQ-054\", \"REQ-055\"], \"actual_ids\": [\"REQ-051\", \"REQ-052\", \"REQ-053\", \"REQ-054\", \"REQ-055\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.802410",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.802385",
+  "metadata": {}
+}

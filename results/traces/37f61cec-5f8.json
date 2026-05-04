@@ -1,0 +1,105 @@
+{
+  "trace_id": "37f61cec-5f8",
+  "task_id": "req_026",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-086"
+      },
+      {
+        "id": "REQ-087"
+      },
+      {
+        "id": "REQ-088"
+      },
+      {
+        "id": "REQ-089"
+      },
+      {
+        "id": "REQ-090"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "User sessions must expire after 30 minutes of inactivity.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users.\nConcurrent sessions per user must be limited to 3.\nSession tokens m"
+      },
+      "timestamp": "2026-05-04T00:21:11.815973",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "User sessions must expire after 30 minutes of inactivity.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users.\nConcurrent sessions per user must be limited to 3.\nSession tokens m"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-086"
+            },
+            {
+              "id": "REQ-087"
+            },
+            {
+              "id": "REQ-088"
+            },
+            {
+              "id": "REQ-089"
+            },
+            {
+              "id": "REQ-090"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.815976",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_026",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-086\", \"REQ-087\", \"REQ-088\", \"REQ-089\", \"REQ-090\"], \"actual_ids\": [\"REQ-086\", \"REQ-087\", \"REQ-088\", \"REQ-089\", \"REQ-090\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.815996",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.815970",
+  "metadata": {}
+}

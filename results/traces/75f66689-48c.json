@@ -1,0 +1,105 @@
+{
+  "trace_id": "75f66689-48c",
+  "task_id": "req_023",
+  "fault_type": "transcription_error",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-076"
+      },
+      {
+        "id": "REQ-077"
+      },
+      {
+        "id": "REQ-078"
+      },
+      {
+        "id": "REQ-079"
+      },
+      {
+        "id": "REQ-080"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "transcription_error"
+      },
+      "output_data": {
+        "corrupted_input": "Application performance must be monitored using APM tools.\nPage load time must not exceed 3 seconds for 95th percentile of users.\nError rates must be kept below 0.1% of all requests.\nDatabase query pe"
+      },
+      "timestamp": "2026-05-04T00:21:11.811236",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Application performance must be monitored using APM tools.\nPage load time must not exceed 3 seconds for 95th percentile of users.\nError rates must be kept below 0.1% of all requests.\nDatabase query pe"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-076"
+            },
+            {
+              "id": "REQ-077"
+            },
+            {
+              "id": "REQ-078"
+            },
+            {
+              "id": "REQ-079"
+            },
+            {
+              "id": "REQ-080"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.811240",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_023",
+    "fault_type": "transcription_error",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-076\", \"REQ-077\", \"REQ-078\", \"REQ-079\", \"REQ-080\"], \"actual_ids\": [\"REQ-076\", \"REQ-077\", \"REQ-078\", \"REQ-079\", \"REQ-080\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.811259",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.811233",
+  "metadata": {}
+}

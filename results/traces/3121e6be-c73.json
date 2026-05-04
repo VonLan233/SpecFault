@@ -1,0 +1,105 @@
+{
+  "trace_id": "3121e6be-c73",
+  "task_id": "req_024",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-081"
+      },
+      {
+        "id": "REQ-082"
+      },
+      {
+        "id": "REQ-083"
+      },
+      {
+        "id": "REQ-084"
+      },
+      {
+        "id": "REQ-085"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Administrators must be required to use multi-factor authentication.\nMFA methods must include TOTP and hardware security keys.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users."
+      },
+      "timestamp": "2026-05-04T00:21:11.812732",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Administrators must be required to use multi-factor authentication.\nMFA methods must include TOTP and hardware security keys.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users."
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-081"
+            },
+            {
+              "id": "REQ-082"
+            },
+            {
+              "id": "REQ-083"
+            },
+            {
+              "id": "REQ-084"
+            },
+            {
+              "id": "REQ-085"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.812736",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_024",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-081\", \"REQ-082\", \"REQ-083\", \"REQ-084\", \"REQ-085\"], \"actual_ids\": [\"REQ-081\", \"REQ-082\", \"REQ-083\", \"REQ-084\", \"REQ-085\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.812775",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.812728",
+  "metadata": {}
+}

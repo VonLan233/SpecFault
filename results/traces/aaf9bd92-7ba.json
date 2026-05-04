@@ -1,0 +1,105 @@
+{
+  "trace_id": "aaf9bd92-7ba",
+  "task_id": "req_014",
+  "fault_type": "contradiction",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-046"
+      },
+      {
+        "id": "REQ-047"
+      },
+      {
+        "id": "REQ-048"
+      },
+      {
+        "id": "REQ-049"
+      },
+      {
+        "id": "REQ-050"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "contradiction"
+      },
+      "output_data": {
+        "corrupted_input": "Images must NOT be served in WebP format with JPEG fallback for older browsers.\nThe web application must be fully responsive on mobile devices.\nAll core functionality must work on screens as small as "
+      },
+      "timestamp": "2026-05-04T00:21:11.800096",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Images must NOT be served in WebP format with JPEG fallback for older browsers.\nThe web application must be fully responsive on mobile devices.\nAll core functionality must work on screens as small as "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-046"
+            },
+            {
+              "id": "REQ-047"
+            },
+            {
+              "id": "REQ-048"
+            },
+            {
+              "id": "REQ-049"
+            },
+            {
+              "id": "REQ-050"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.800099",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_014",
+    "fault_type": "contradiction",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"], \"actual_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 0.0,
+        "reasoning": "Agent failed to detect the injected contradiction",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.625,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.800121",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.800093",
+  "metadata": {}
+}

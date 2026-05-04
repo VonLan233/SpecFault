@@ -1,0 +1,105 @@
+{
+  "trace_id": "3c355704-7ae",
+  "task_id": "req_008",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-026"
+      },
+      {
+        "id": "REQ-027"
+      },
+      {
+        "id": "REQ-028"
+      },
+      {
+        "id": "REQ-029"
+      },
+      {
+        "id": "REQ-030"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "ThF systJmp m4stpseqcn ema1notGficaQions fo critRiGUcl venKts.\nNotifNWgations mst beN delCxivrld w6thixF 0 secnds of the trgUering Bvet.N\nErnapltTrnplatesmustr suppoteIAi18nQfor Eng1Gh, Cinese, aNd Ma"
+      },
+      "timestamp": "2026-05-04T00:21:11.790982",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "ThF systJmp m4stpseqcn ema1notGficaQions fo critRiGUcl venKts.\nNotifNWgations mst beN delCxivrld w6thixF 0 secnds of the trgUering Bvet.N\nErnapltTrnplatesmustr suppoteIAi18nQfor Eng1Gh, Cinese, aNd Ma"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-026"
+            },
+            {
+              "id": "REQ-027"
+            },
+            {
+              "id": "REQ-028"
+            },
+            {
+              "id": "REQ-029"
+            },
+            {
+              "id": "REQ-030"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.790985",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_008",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-026\", \"REQ-027\", \"REQ-028\", \"REQ-029\", \"REQ-030\"], \"actual_ids\": [\"REQ-026\", \"REQ-027\", \"REQ-028\", \"REQ-029\", \"REQ-030\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.791007",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.790980",
+  "metadata": {}
+}

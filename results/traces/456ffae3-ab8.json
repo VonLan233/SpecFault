@@ -1,0 +1,105 @@
+{
+  "trace_id": "456ffae3-ab8",
+  "task_id": "req_021",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-071"
+      },
+      {
+        "id": "REQ-072"
+      },
+      {
+        "id": "REQ-073"
+      },
+      {
+        "id": "REQ-074"
+      },
+      {
+        "id": "REQ-075"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "API changes must follow semantic versioning principles.\nBreaking changes require a new major version and 6-month deprecation period.\nAPI versions must be specified in the URL path (/v1/, /v2/).\nVersio"
+      },
+      "timestamp": "2026-05-04T00:21:11.808973",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "API changes must follow semantic versioning principles.\nBreaking changes require a new major version and 6-month deprecation period.\nAPI versions must be specified in the URL path (/v1/, /v2/).\nVersio"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-071"
+            },
+            {
+              "id": "REQ-072"
+            },
+            {
+              "id": "REQ-073"
+            },
+            {
+              "id": "REQ-074"
+            },
+            {
+              "id": "REQ-075"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.808977",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_021",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-071\", \"REQ-072\", \"REQ-073\", \"REQ-074\", \"REQ-075\"], \"actual_ids\": [\"REQ-071\", \"REQ-072\", \"REQ-073\", \"REQ-074\", \"REQ-075\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.809001",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.808970",
+  "metadata": {}
+}

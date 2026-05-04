@@ -1,0 +1,105 @@
+{
+  "trace_id": "101adcab-5fc",
+  "task_id": "req_025",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-036"
+      },
+      {
+        "id": "COM-037"
+      },
+      {
+        "id": "COM-038"
+      },
+      {
+        "id": "COM-039"
+      },
+      {
+        "id": "COM-040"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "ManufaEctur9ng f6cilitis mcurt Htain Deparment of EnviroRnmQeg approvQal.\nEflon diharmIe must mee4 stndardsb secified hEnvmroImetCl Q91Eity Ac 1974.Hazardous wEte mumst be hasdlmMd bylicensedf contrac"
+      },
+      "timestamp": "2026-05-04T00:21:11.813002",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "ManufaEctur9ng f6cilitis mcurt Htain Deparment of EnviroRnmQeg approvQal.\nEflon diharmIe must mee4 stndardsb secified hEnvmroImetCl Q91Eity Ac 1974.Hazardous wEte mumst be hasdlmMd bylicensedf contrac"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-036"
+            },
+            {
+              "id": "COM-037"
+            },
+            {
+              "id": "COM-038"
+            },
+            {
+              "id": "COM-039"
+            },
+            {
+              "id": "COM-040"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.813007",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_025",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-036\", \"COM-037\", \"COM-038\", \"COM-039\", \"COM-040\"], \"actual_ids\": [\"COM-036\", \"COM-037\", \"COM-038\", \"COM-039\", \"COM-040\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.813029",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.812999",
+  "metadata": {}
+}

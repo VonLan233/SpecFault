@@ -1,0 +1,4930 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SpecFault Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 2em; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 2em; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; font-size: 0.9em; }
+        .dimension-scores { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .dimension-bar { display: flex; align-items: center; margin: 10px 0; }
+        .dimension-label { width: 200px; font-weight: 500; }
+        .dimension-track { flex: 1; height: 24px; background: #e0e0e0; border-radius: 12px; overflow: hidden; }
+        .dimension-fill { height: 100%; border-radius: 12px; transition: width 0.3s ease; }
+        .dimension-fill.high { background: #4caf50; }
+        .dimension-fill.medium { background: #ff9800; }
+        .dimension-fill.low { background: #f44336; }
+        .dimension-value { width: 60px; text-align: right; font-weight: bold; }
+        .fault-breakdown { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .fault-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .traces { background: white; padding: 20px; border-radius: 8px; }
+        .trace-item { padding: 15px; margin: 10px 0; border-left: 4px solid #667eea; background: #f9f9f9; }
+        .trace-passed { border-left-color: #4caf50; }
+        .trace-failed { border-left-color: #f44336; }
+        .trace-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .trace-score { font-weight: bold; }
+        .pass-badge { background: #4caf50; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; }
+        .fail-badge { background: #f44336; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SpecFault Report</h1>
+        <p>Generated at 2026-05-04 00:21:11.823500</p>
+        <p>Report ID: 05c6ee10</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">150</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">100.0%</div>
+            <div class="stat-label">Pass Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">150</div>
+            <div class="stat-label">Traces</div>
+        </div>
+    </div>
+
+    <div class="dimension-scores">
+        <h2>Dimension Scores</h2>
+        
+        <div class="dimension-bar">
+            <div class="dimension-label">Accuracy</div>
+            <div class="dimension-track">
+                <div class="dimension-fill high" style="width: 100.0%"></div>
+            </div>
+            <div class="dimension-value">1.00</div>
+        </div>
+        
+        <div class="dimension-bar">
+            <div class="dimension-label">Hallucination</div>
+            <div class="dimension-track">
+                <div class="dimension-fill high" style="width: 100.0%"></div>
+            </div>
+            <div class="dimension-value">1.00</div>
+        </div>
+        
+        <div class="dimension-bar">
+            <div class="dimension-label">Contradiction Detection</div>
+            <div class="dimension-track">
+                <div class="dimension-fill high" style="width: 80.0%"></div>
+            </div>
+            <div class="dimension-value">0.80</div>
+        </div>
+        
+        <div class="dimension-bar">
+            <div class="dimension-label">Recovery</div>
+            <div class="dimension-track">
+                <div class="dimension-fill medium" style="width: 51.0%"></div>
+            </div>
+            <div class="dimension-value">0.51</div>
+        </div>
+        
+    </div>
+
+    <div class="fault-breakdown">
+        <h2>Fault Type Breakdown</h2>
+        
+        <div class="fault-item">
+            <span>Ocr Noise</span>
+            <span>30 tasks</span>
+        </div>
+        
+        <div class="fault-item">
+            <span>Contradiction</span>
+            <span>30 tasks</span>
+        </div>
+        
+        <div class="fault-item">
+            <span>Missing Constraint</span>
+            <span>30 tasks</span>
+        </div>
+        
+        <div class="fault-item">
+            <span>Transcription Error</span>
+            <span>30 tasks</span>
+        </div>
+        
+        <div class="fault-item">
+            <span>Rag Drift</span>
+            <span>30 tasks</span>
+        </div>
+        
+    </div>
+
+    <div class="traces">
+        <h2>Execution Traces</h2>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_001</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.95</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: f76b10c6-96b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.80
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_001</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.70</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 49c8e7c8-7f1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.80
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_001</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.95</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 398714e2-667</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.80
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_001</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.95</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 48b0dc9e-124</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.80
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_001</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.95</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7a156a40-366</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.80
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_002</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: aff9d820-5f2</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_002</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 0583d923-10e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_002</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: ab1f57cd-c3c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_002</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a15825e5-822</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_002</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: cf1d5657-074</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_003</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2691c45d-43b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_003</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 8424dc5e-fea</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_003</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 590345e5-573</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_003</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 8da206ca-a73</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_003</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 18a65590-c9f</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_004</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a3430982-bd6</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_004</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7581428d-02b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_004</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: fe33162d-135</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_004</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 53fc7c7b-5fe</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_004</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 213a61ab-969</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_005</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 92ce822e-316</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_005</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: bcdf30a0-fb8</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_005</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9e53686b-82c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_005</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7fad799a-457</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_005</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 602de5fb-b85</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_006</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 69f5d8cd-e8d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_006</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 88069fc6-2e1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_006</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 53d05c89-860</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_006</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 96123de7-aaa</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_006</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 90193315-8c1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_007</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 584244d4-600</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_007</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: fb97b79b-b2e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_007</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9729423c-8f5</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_007</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: aab594d1-7bf</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_007</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 14f2c3fe-47b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_008</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 3c355704-7ae</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_008</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: d216465b-ff6</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_008</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9fc0be4d-b97</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_008</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c6d602ac-fe7</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_008</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2f96e2e3-638</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_009</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 514574eb-7c5</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_009</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 19540c43-edf</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_009</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c7dbe100-64c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_009</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: ea942b71-81e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_009</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: bea80d07-72c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_010</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 59806714-e6a</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_010</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 6d725a4f-6a6</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_010</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 96b973ec-dd3</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_010</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 63837c05-314</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_010</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c1dd5f89-489</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_011</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9b535473-7af</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_011</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: daa42cae-683</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_011</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 6f100743-6f7</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_011</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: defecfb4-dfe</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_011</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 537ed17b-e19</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_012</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 893446b6-335</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_012</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 18a83689-196</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_012</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: cf4987fc-f30</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_012</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 6612b64a-1bb</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_012</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 4be1b2e6-a52</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_013</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 4dd17821-d57</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_013</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 19adf1c1-467</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_013</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2ea8325c-93c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_013</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 20c0e610-0c4</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_013</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 5599efa1-3fb</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_014</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 1d7aa5a8-7ec</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_014</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: aaf9bd92-7ba</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_014</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 49cb4ef8-bf2</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_014</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: aa362ec6-213</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_014</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c8a831c7-a64</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_015</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 4578e618-b97</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_015</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9ff41a3d-4d2</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_015</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 15970f5e-180</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_015</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9a7f5087-a0a</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_015</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9a9cce85-208</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_016</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a2ee9752-a00</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_016</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: cfec1d80-fa5</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_016</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a439e122-d55</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_016</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9e75399a-432</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_016</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2d261eb1-6c1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_017</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 20448c5f-27f</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_017</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 58079cc3-752</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_017</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 0a5c0c60-03a</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_017</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 094b065d-1ba</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_017</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 079ed04b-740</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_018</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 67caa5e6-207</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_018</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 4d159683-5cd</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_018</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 4430d876-a35</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_018</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: fc4d5338-475</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_018</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: d036ea87-732</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_019</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 593c7e3f-7d4</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_019</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7c86c1e8-b64</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_019</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: e38fb6fd-af6</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_019</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2e292571-78e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_019</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: f260e673-69f</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_020</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a7860ec6-316</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_020</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7647a252-d0b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_020</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 07b6f53a-667</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_020</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 1755d768-ea3</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_020</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: cd548f84-43b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_021</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: fee977ab-90b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_021</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 106e685c-0f0</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_021</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 456ffae3-ab8</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_021</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: ed1408c5-7e4</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_021</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 60341c67-d02</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_022</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c3950ae6-c37</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_022</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a34a5403-1f0</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_022</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 1f5f891d-310</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_022</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 707b312a-1b3</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_022</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 7180a7b3-801</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_023</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 212a5261-82c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_023</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: e32c5cf8-7b8</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_023</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 562588d6-ddb</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_023</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 75f66689-48c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_023</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a3ddc513-63a</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_024</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 34d66867-57c</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_024</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 1eb03166-c0e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_024</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 92c00ee5-900</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_024</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: c1aafab7-03d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_024</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 3121e6be-c73</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_025</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 101adcab-5fc</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_025</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 8103f3ec-e0e</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_025</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: fa6694a6-ef4</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_025</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: e255aee8-8c1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_025</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: cf8516c1-e28</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_026</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: dae4413c-b0f</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_026</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: dd79fb41-e2b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_026</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 5692bed3-fc1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_026</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 16d917bc-731</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_026</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 37f61cec-5f8</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_027</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 025d04c7-712</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_027</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: dfaf437f-5a1</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_027</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9f26fb43-346</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_027</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2164f62d-e5d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_027</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 6eab5b96-6cf</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_028</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 0506a963-c27</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_028</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 46842e6c-3da</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_028</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 9cf77c4a-60d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_028</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 06e17e79-2d0</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_028</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 3c2f7835-923</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_029</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 09b1f0ce-da2</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_029</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 906beefe-d5d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_029</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: ff0b930a-6f7</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_029</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 11f8d9e4-351</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_029</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 5c8e26a8-35d</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_030</strong> — Ocr Noise (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a5ced3eb-a0b</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_030</strong> — Contradiction (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.62</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 42e9da08-ec3</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 0.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_030</strong> — Missing Constraint (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: a94118c9-ebb</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_030</strong> — Transcription Error (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: f3f0d0d9-343</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+        <div class="trace-item trace-passed">
+            <div class="trace-header">
+                <span><strong>req_030</strong> — Rag Drift (medium)</span>
+                <span>
+                    
+                        <span class="trace-score">0.88</span>
+                        <span class="pass-badge">
+                            PASS
+                        </span>
+                    
+                </span>
+            </div>
+            <div>Trace ID: 2401b4f4-177</div>
+            
+            <div style="margin-top: 8px; font-size: 0.9em; color: #666;">
+                
+                Accuracy: 1.00
+                 | 
+                
+                Hallucination: 1.00
+                 | 
+                
+                Contradiction Detection: 1.00
+                 | 
+                
+                Recovery: 0.50
+                
+                
+            </div>
+            
+        </div>
+        
+    </div>
+</body>
+</html>

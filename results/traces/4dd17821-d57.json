@@ -1,0 +1,105 @@
+{
+  "trace_id": "4dd17821-d57",
+  "task_id": "req_013",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-016"
+      },
+      {
+        "id": "COM-017"
+      },
+      {
+        "id": "COM-018"
+      },
+      {
+        "id": "COM-019"
+      },
+      {
+        "id": "COM-020"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "PsinYal ata must be retainedDnl xs loLng aO necsary for tue MspeJcifvPHied urpose.\nInDctiKv Ter accounnDtsms be anonymizdfter2 years of inactiy\nsers havse e rhihtoQ Ptorqesqt deleton oaYthriSIr pwersX"
+      },
+      "timestamp": "2026-05-04T00:21:11.798682",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "PsinYal ata must be retainedDnl xs loLng aO necsary for tue MspeJcifvPHied urpose.\nInDctiKv Ter accounnDtsms be anonymizdfter2 years of inactiy\nsers havse e rhihtoQ Ptorqesqt deleton oaYthriSIr pwersX"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-016"
+            },
+            {
+              "id": "COM-017"
+            },
+            {
+              "id": "COM-018"
+            },
+            {
+              "id": "COM-019"
+            },
+            {
+              "id": "COM-020"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.798687",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_013",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-016\", \"COM-017\", \"COM-018\", \"COM-019\", \"COM-020\"], \"actual_ids\": [\"COM-016\", \"COM-017\", \"COM-018\", \"COM-019\", \"COM-020\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.798729",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.798675",
+  "metadata": {}
+}

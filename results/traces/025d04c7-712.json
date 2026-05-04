@@ -1,0 +1,105 @@
+{
+  "trace_id": "025d04c7-712",
+  "task_id": "req_027",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-091"
+      },
+      {
+        "id": "REQ-092"
+      },
+      {
+        "id": "REQ-093"
+      },
+      {
+        "id": "REQ-094"
+      },
+      {
+        "id": "REQ-095"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "A1lvdata at rest muTst bL JenpNrsyptedlusinghAES-256.\nDta in trnansit muSst use TLS l.3k oahiHXher.\nErncry1tcon keysSmustV be mDaFgedthroughv a HarGxdVare Secuty du1e (ESM3.\njKyLrotatio must nocYcurVj"
+      },
+      "timestamp": "2026-05-04T00:21:11.816271",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "A1lvdata at rest muTst bL JenpNrsyptedlusinghAES-256.\nDta in trnansit muSst use TLS l.3k oahiHXher.\nErncry1tcon keysSmustV be mDaFgedthroughv a HarGxdVare Secuty du1e (ESM3.\njKyLrotatio must nocYcurVj"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-091"
+            },
+            {
+              "id": "REQ-092"
+            },
+            {
+              "id": "REQ-093"
+            },
+            {
+              "id": "REQ-094"
+            },
+            {
+              "id": "REQ-095"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.816275",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_027",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-091\", \"REQ-092\", \"REQ-093\", \"REQ-094\", \"REQ-095\"], \"actual_ids\": [\"REQ-091\", \"REQ-092\", \"REQ-093\", \"REQ-094\", \"REQ-095\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.816296",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.816269",
+  "metadata": {}
+}

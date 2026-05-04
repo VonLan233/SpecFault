@@ -1,0 +1,105 @@
+{
+  "trace_id": "1f5f891d-310",
+  "task_id": "req_022",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-031"
+      },
+      {
+        "id": "COM-032"
+      },
+      {
+        "id": "COM-033"
+      },
+      {
+        "id": "COM-034"
+      },
+      {
+        "id": "COM-035"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "Data users must register with the Personal Data Protection Commissioner.\nData subjects must be informed of the purpose for data collection.\nTransfer of personal data outside Malaysia requires consent "
+      },
+      "timestamp": "2026-05-04T00:21:11.810116",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Data users must register with the Personal Data Protection Commissioner.\nData subjects must be informed of the purpose for data collection.\nTransfer of personal data outside Malaysia requires consent "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-031"
+            },
+            {
+              "id": "COM-032"
+            },
+            {
+              "id": "COM-033"
+            },
+            {
+              "id": "COM-034"
+            },
+            {
+              "id": "COM-035"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.810119",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_022",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-031\", \"COM-032\", \"COM-033\", \"COM-034\", \"COM-035\"], \"actual_ids\": [\"COM-031\", \"COM-032\", \"COM-033\", \"COM-034\", \"COM-035\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.810145",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.810113",
+  "metadata": {}
+}

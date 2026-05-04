@@ -1,0 +1,105 @@
+{
+  "trace_id": "3c2f7835-923",
+  "task_id": "req_028",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-041"
+      },
+      {
+        "id": "COM-042"
+      },
+      {
+        "id": "COM-043"
+      },
+      {
+        "id": "COM-044"
+      },
+      {
+        "id": "COM-045"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Employees must assign all inventions created during employment to the company.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users.\nConfidential information must be protected und"
+      },
+      "timestamp": "2026-05-04T00:21:11.819266",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Employees must assign all inventions created during employment to the company.\nLegacy: The old API endpoint was /v1/users. The new endpoint is /v2/users.\nConfidential information must be protected und"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-041"
+            },
+            {
+              "id": "COM-042"
+            },
+            {
+              "id": "COM-043"
+            },
+            {
+              "id": "COM-044"
+            },
+            {
+              "id": "COM-045"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.819269",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_028",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-041\", \"COM-042\", \"COM-043\", \"COM-044\", \"COM-045\"], \"actual_ids\": [\"COM-041\", \"COM-042\", \"COM-043\", \"COM-044\", \"COM-045\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.819296",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.819262",
+  "metadata": {}
+}

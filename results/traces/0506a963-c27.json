@@ -1,0 +1,105 @@
+{
+  "trace_id": "0506a963-c27",
+  "task_id": "req_028",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-041"
+      },
+      {
+        "id": "COM-042"
+      },
+      {
+        "id": "COM-043"
+      },
+      {
+        "id": "COM-044"
+      },
+      {
+        "id": "COM-045"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "EmplFyeeVs musot an 1l inenoGons reated du8ing ernploymenJt to thcompan9f\nonfiden931iIformionGrnuLtK be protected under signed nonV-dssclsure agrements.\nlraFemark registIwaHiovnsC mAstbe maKiEtaimnked"
+      },
+      "timestamp": "2026-05-04T00:21:11.818315",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "EmplFyeeVs musot an 1l inenoGons reated du8ing ernploymenJt to thcompan9f\nonfiden931iIformionGrnuLtK be protected under signed nonV-dssclsure agrements.\nlraFemark registIwaHiovnsC mAstbe maKiEtaimnked"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-041"
+            },
+            {
+              "id": "COM-042"
+            },
+            {
+              "id": "COM-043"
+            },
+            {
+              "id": "COM-044"
+            },
+            {
+              "id": "COM-045"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.818319",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_028",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-041\", \"COM-042\", \"COM-043\", \"COM-044\", \"COM-045\"], \"actual_ids\": [\"COM-041\", \"COM-042\", \"COM-043\", \"COM-044\", \"COM-045\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.818348",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.818312",
+  "metadata": {}
+}

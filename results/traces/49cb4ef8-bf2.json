@@ -1,0 +1,105 @@
+{
+  "trace_id": "49cb4ef8-bf2",
+  "task_id": "req_014",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-046"
+      },
+      {
+        "id": "REQ-047"
+      },
+      {
+        "id": "REQ-048"
+      },
+      {
+        "id": "REQ-049"
+      },
+      {
+        "id": "REQ-050"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "The web application must be fully responsive on mobile devices.\nAll core functionality must work on screens as small as 320px width.\nThe application must pass Google Lighthouse mobile usability audit "
+      },
+      "timestamp": "2026-05-04T00:21:11.800300",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The web application must be fully responsive on mobile devices.\nAll core functionality must work on screens as small as 320px width.\nThe application must pass Google Lighthouse mobile usability audit "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-046"
+            },
+            {
+              "id": "REQ-047"
+            },
+            {
+              "id": "REQ-048"
+            },
+            {
+              "id": "REQ-049"
+            },
+            {
+              "id": "REQ-050"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.800303",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_014",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"], \"actual_ids\": [\"REQ-046\", \"REQ-047\", \"REQ-048\", \"REQ-049\", \"REQ-050\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.800324",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.800297",
+  "metadata": {}
+}

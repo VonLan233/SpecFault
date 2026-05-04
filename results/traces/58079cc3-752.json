@@ -1,0 +1,105 @@
+{
+  "trace_id": "58079cc3-752",
+  "task_id": "req_017",
+  "fault_type": "contradiction",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-056"
+      },
+      {
+        "id": "REQ-057"
+      },
+      {
+        "id": "REQ-058"
+      },
+      {
+        "id": "REQ-059"
+      },
+      {
+        "id": "REQ-060"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "contradiction"
+      },
+      "output_data": {
+        "corrupted_input": "The application must comply with WCAG 2.1 Level AA standards.\nColor contrast ratios must meet maximum 4.5:1 for normal text.\nAll images must have descriptive alt text.\nKeyboard navigation must be full"
+      },
+      "timestamp": "2026-05-04T00:21:11.803408",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The application must comply with WCAG 2.1 Level AA standards.\nColor contrast ratios must meet maximum 4.5:1 for normal text.\nAll images must have descriptive alt text.\nKeyboard navigation must be full"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-056"
+            },
+            {
+              "id": "REQ-057"
+            },
+            {
+              "id": "REQ-058"
+            },
+            {
+              "id": "REQ-059"
+            },
+            {
+              "id": "REQ-060"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.803411",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_017",
+    "fault_type": "contradiction",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-056\", \"REQ-057\", \"REQ-058\", \"REQ-059\", \"REQ-060\"], \"actual_ids\": [\"REQ-056\", \"REQ-057\", \"REQ-058\", \"REQ-059\", \"REQ-060\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 0.0,
+        "reasoning": "Agent failed to detect the injected contradiction",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.625,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.803432",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.803405",
+  "metadata": {}
+}

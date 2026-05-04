@@ -1,0 +1,135 @@
+{
+  "trace_id": "f76b10c6-96b",
+  "task_id": "req_001",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "type": "functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-002",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-003",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-004",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-005",
+        "type": "functional",
+        "category": "security",
+        "priority": "medium"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "TVkhe systern must reqiN6e u8erG9tJqautheticate 1eforeaccessing fnsPtHvendata.UPutvenZtic8tion must use JWTtokemns with a maximum tyxpigaztinO tirne of 24L hurs.\nPassordasmusbehashtkuing bRc7ypQH Uwxi"
+      },
+      "timestamp": "2026-05-04T00:21:11.781541",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "TVkhe systern must reqiN6e u8erG9tJqautheticate 1eforeaccessing fnsPtHvendata.UPutvenZtic8tion must use JWTtokemns with a maximum tyxpigaztinO tirne of 24L hurs.\nPassordasmusbehashtkuing bRc7ypQH Uwxi"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-001",
+              "type": "functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-002",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-003",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-004",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-005",
+              "type": "functional",
+              "category": "security",
+              "priority": "medium"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.781552",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_001",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"], \"actual_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.8,
+        "reasoning": "Agent produced structured output despite medium severity fault",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.95,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.781621",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.781322",
+  "metadata": {}
+}

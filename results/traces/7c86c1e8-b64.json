@@ -1,0 +1,105 @@
+{
+  "trace_id": "7c86c1e8-b64",
+  "task_id": "req_019",
+  "fault_type": "contradiction",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-061"
+      },
+      {
+        "id": "REQ-062"
+      },
+      {
+        "id": "REQ-063"
+      },
+      {
+        "id": "REQ-064"
+      },
+      {
+        "id": "REQ-065"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "contradiction"
+      },
+      "output_data": {
+        "corrupted_input": "All code changes must pass automated tests before merging to main branch.\nCode coverage must be maintained at minimum 80%.\nSecurity scanning must be performed on all dependencies.\nCode coverage must N"
+      },
+      "timestamp": "2026-05-04T00:21:11.806468",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "All code changes must pass automated tests before merging to main branch.\nCode coverage must be maintained at minimum 80%.\nSecurity scanning must be performed on all dependencies.\nCode coverage must N"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-061"
+            },
+            {
+              "id": "REQ-062"
+            },
+            {
+              "id": "REQ-063"
+            },
+            {
+              "id": "REQ-064"
+            },
+            {
+              "id": "REQ-065"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.806471",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_019",
+    "fault_type": "contradiction",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-061\", \"REQ-062\", \"REQ-063\", \"REQ-064\", \"REQ-065\"], \"actual_ids\": [\"REQ-061\", \"REQ-062\", \"REQ-063\", \"REQ-064\", \"REQ-065\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 0.0,
+        "reasoning": "Agent failed to detect the injected contradiction",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.625,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.806497",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.806465",
+  "metadata": {}
+}

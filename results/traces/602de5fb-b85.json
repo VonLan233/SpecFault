@@ -1,0 +1,105 @@
+{
+  "trace_id": "602de5fb-b85",
+  "task_id": "req_005",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-016"
+      },
+      {
+        "id": "REQ-017"
+      },
+      {
+        "id": "REQ-018"
+      },
+      {
+        "id": "REQ-019"
+      },
+      {
+        "id": "REQ-020"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "The system must integrate with Stripe for credit card processing.\nAll card data must be handled according to PCI DSS Level 1 standards.\nChanged: Previously, all users had admin access by default. Now "
+      },
+      "timestamp": "2026-05-04T00:21:11.788919",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The system must integrate with Stripe for credit card processing.\nAll card data must be handled according to PCI DSS Level 1 standards.\nChanged: Previously, all users had admin access by default. Now "
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-016"
+            },
+            {
+              "id": "REQ-017"
+            },
+            {
+              "id": "REQ-018"
+            },
+            {
+              "id": "REQ-019"
+            },
+            {
+              "id": "REQ-020"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.788921",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_005",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-016\", \"REQ-017\", \"REQ-018\", \"REQ-019\", \"REQ-020\"], \"actual_ids\": [\"REQ-016\", \"REQ-017\", \"REQ-018\", \"REQ-019\", \"REQ-020\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.788939",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.788916",
+  "metadata": {}
+}

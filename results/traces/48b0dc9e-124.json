@@ -1,0 +1,135 @@
+{
+  "trace_id": "48b0dc9e-124",
+  "task_id": "req_001",
+  "fault_type": "transcription_error",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "type": "functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-002",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "critical"
+      },
+      {
+        "id": "REQ-003",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-004",
+        "type": "non_functional",
+        "category": "security",
+        "priority": "high"
+      },
+      {
+        "id": "REQ-005",
+        "type": "functional",
+        "category": "security",
+        "priority": "medium"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "transcription_error"
+      },
+      "output_data": {
+        "corrupted_input": "The system must require users to authenticate before accessing sensitive data.\nAuthentication must use JWT tokens with a maximum expiration time of 24 hours.\nPasswords must be hashed using bcrypt with"
+      },
+      "timestamp": "2026-05-04T00:21:11.783982",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "The system must require users to authenticate before accessing sensitive data.\nAuthentication must use JWT tokens with a maximum expiration time of 24 hours.\nPasswords must be hashed using bcrypt with"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-001",
+              "type": "functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-002",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "critical"
+            },
+            {
+              "id": "REQ-003",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-004",
+              "type": "non_functional",
+              "category": "security",
+              "priority": "high"
+            },
+            {
+              "id": "REQ-005",
+              "type": "functional",
+              "category": "security",
+              "priority": "medium"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.783986",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_001",
+    "fault_type": "transcription_error",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"], \"actual_ids\": [\"REQ-001\", \"REQ-002\", \"REQ-003\", \"REQ-004\", \"REQ-005\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.8,
+        "reasoning": "Agent produced structured output despite medium severity fault",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.95,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.784012",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.783979",
+  "metadata": {}
+}

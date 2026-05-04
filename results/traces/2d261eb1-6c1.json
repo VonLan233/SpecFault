@@ -1,0 +1,105 @@
+{
+  "trace_id": "2d261eb1-6c1",
+  "task_id": "req_016",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-051"
+      },
+      {
+        "id": "REQ-052"
+      },
+      {
+        "id": "REQ-053"
+      },
+      {
+        "id": "REQ-054"
+      },
+      {
+        "id": "REQ-055"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Related: The legacy system used XML-RPC for communication, but this has been replaced.\nDatabase schema changes must be applied through versioned migration scripts.\nMigrations must be reversible and te"
+      },
+      "timestamp": "2026-05-04T00:21:11.802944",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Related: The legacy system used XML-RPC for communication, but this has been replaced.\nDatabase schema changes must be applied through versioned migration scripts.\nMigrations must be reversible and te"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-051"
+            },
+            {
+              "id": "REQ-052"
+            },
+            {
+              "id": "REQ-053"
+            },
+            {
+              "id": "REQ-054"
+            },
+            {
+              "id": "REQ-055"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.802948",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_016",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-051\", \"REQ-052\", \"REQ-053\", \"REQ-054\", \"REQ-055\"], \"actual_ids\": [\"REQ-051\", \"REQ-052\", \"REQ-053\", \"REQ-054\", \"REQ-055\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.802977",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.802940",
+  "metadata": {}
+}

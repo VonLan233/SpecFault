@@ -1,0 +1,105 @@
+{
+  "trace_id": "212a5261-82c",
+  "task_id": "req_023",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-076"
+      },
+      {
+        "id": "REQ-077"
+      },
+      {
+        "id": "REQ-078"
+      },
+      {
+        "id": "REQ-079"
+      },
+      {
+        "id": "REQ-080"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "ApplicSzion peWrfoxmance must be monitored usiX APk toolhsO.\nzaJload timZ mustmnJt exceed 3 spQonbds or 9Sth prcentileu of users.K\nElrorD rates rnuqt Dbew kepNelo0mq.l%r cv all requests.oLDaaase Nqery"
+      },
+      "timestamp": "2026-05-04T00:21:11.810695",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "ApplicSzion peWrfoxmance must be monitored usiX APk toolhsO.\nzaJload timZ mustmnJt exceed 3 spQonbds or 9Sth prcentileu of users.K\nElrorD rates rnuqt Dbew kepNelo0mq.l%r cv all requests.oLDaaase Nqery"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-076"
+            },
+            {
+              "id": "REQ-077"
+            },
+            {
+              "id": "REQ-078"
+            },
+            {
+              "id": "REQ-079"
+            },
+            {
+              "id": "REQ-080"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.810699",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_023",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-076\", \"REQ-077\", \"REQ-078\", \"REQ-079\", \"REQ-080\"], \"actual_ids\": [\"REQ-076\", \"REQ-077\", \"REQ-078\", \"REQ-079\", \"REQ-080\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.810720",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.810690",
+  "metadata": {}
+}

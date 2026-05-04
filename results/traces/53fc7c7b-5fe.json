@@ -1,0 +1,105 @@
+{
+  "trace_id": "53fc7c7b-5fe",
+  "task_id": "req_004",
+  "fault_type": "transcription_error",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-001"
+      },
+      {
+        "id": "COM-002"
+      },
+      {
+        "id": "COM-003"
+      },
+      {
+        "id": "COM-004"
+      },
+      {
+        "id": "COM-005"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "transcription_error"
+      },
+      "output_data": {
+        "corrupted_input": "A foreign company wishing to register a subsidiary in Malaysia must:\nSubmit Form 13A for name availability search to SSM.\nAppoint at least one director who is ordinarily resident in Malaysia.\nMaintain"
+      },
+      "timestamp": "2026-05-04T00:21:11.787826",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "A foreign company wishing to register a subsidiary in Malaysia must:\nSubmit Form 13A for name availability search to SSM.\nAppoint at least one director who is ordinarily resident in Malaysia.\nMaintain"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-001"
+            },
+            {
+              "id": "COM-002"
+            },
+            {
+              "id": "COM-003"
+            },
+            {
+              "id": "COM-004"
+            },
+            {
+              "id": "COM-005"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.787829",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_004",
+    "fault_type": "transcription_error",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-001\", \"COM-002\", \"COM-003\", \"COM-004\", \"COM-005\"], \"actual_ids\": [\"COM-001\", \"COM-002\", \"COM-003\", \"COM-004\", \"COM-005\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.787849",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.787823",
+  "metadata": {}
+}

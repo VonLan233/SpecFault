@@ -1,0 +1,105 @@
+{
+  "trace_id": "d036ea87-732",
+  "task_id": "req_018",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-026"
+      },
+      {
+        "id": "COM-027"
+      },
+      {
+        "id": "COM-028"
+      },
+      {
+        "id": "COM-029"
+      },
+      {
+        "id": "COM-030"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Employees working more than 8 hours per day must receive overtime pay.\nObsolete: This feature required Flash Player. Modern browsers no longer support Flash.\nAnnual leave entitlement must be minimum 1"
+      },
+      "timestamp": "2026-05-04T00:21:11.805954",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Employees working more than 8 hours per day must receive overtime pay.\nObsolete: This feature required Flash Player. Modern browsers no longer support Flash.\nAnnual leave entitlement must be minimum 1"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-026"
+            },
+            {
+              "id": "COM-027"
+            },
+            {
+              "id": "COM-028"
+            },
+            {
+              "id": "COM-029"
+            },
+            {
+              "id": "COM-030"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.805958",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_018",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-026\", \"COM-027\", \"COM-028\", \"COM-029\", \"COM-030\"], \"actual_ids\": [\"COM-026\", \"COM-027\", \"COM-028\", \"COM-029\", \"COM-030\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.805986",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.805950",
+  "metadata": {}
+}

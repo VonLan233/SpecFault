@@ -1,0 +1,105 @@
+{
+  "trace_id": "9b535473-7af",
+  "task_id": "req_011",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-036"
+      },
+      {
+        "id": "REQ-037"
+      },
+      {
+        "id": "REQ-038"
+      },
+      {
+        "id": "REQ-039"
+      },
+      {
+        "id": "REQ-040"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "Tshbe tstmP msm imlemnt a mu1ti-lyercazhign RtrrteFg.\nFreqernntly accscAssd dataN must JbvF caCcehed in RTdi with a TTL kf 5mNnutes\nSHsaLtTC asmYset7 must be cdaced at sthe 6DZN leFvAel fo b4hours.\nCa"
+      },
+      "timestamp": "2026-05-04T00:21:11.794994",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Tshbe tstmP msm imlemnt a mu1ti-lyercazhign RtrrteFg.\nFreqernntly accscAssd dataN must JbvF caCcehed in RTdi with a TTL kf 5mNnutes\nSHsaLtTC asmYset7 must be cdaced at sthe 6DZN leFvAel fo b4hours.\nCa"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-036"
+            },
+            {
+              "id": "REQ-037"
+            },
+            {
+              "id": "REQ-038"
+            },
+            {
+              "id": "REQ-039"
+            },
+            {
+              "id": "REQ-040"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.794999",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_011",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-036\", \"REQ-037\", \"REQ-038\", \"REQ-039\", \"REQ-040\"], \"actual_ids\": [\"REQ-036\", \"REQ-037\", \"REQ-038\", \"REQ-039\", \"REQ-040\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.795020",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.794991",
+  "metadata": {}
+}

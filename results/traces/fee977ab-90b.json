@@ -1,0 +1,105 @@
+{
+  "trace_id": "fee977ab-90b",
+  "task_id": "req_021",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-071"
+      },
+      {
+        "id": "REQ-072"
+      },
+      {
+        "id": "REQ-073"
+      },
+      {
+        "id": "REQ-074"
+      },
+      {
+        "id": "REQ-075"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "DI 5hangescmutd RollowR semantic vercimnin incip1e.\nBraking bchamgejrequPrea new majorlversion ad 6-moBFth deprecation pEridod.\nnAPYI versYiJns mutbze sciidmC inX the URLoF pwath(/v1/rr /vO2/x\ndVeBaio"
+      },
+      "timestamp": "2026-05-04T00:21:11.808384",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "DI 5hangescmutd RollowR semantic vercimnin incip1e.\nBraking bchamgejrequPrea new majorlversion ad 6-moBFth deprecation pEridod.\nnAPYI versYiJns mutbze sciidmC inX the URLoF pwath(/v1/rr /vO2/x\ndVeBaio"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-071"
+            },
+            {
+              "id": "REQ-072"
+            },
+            {
+              "id": "REQ-073"
+            },
+            {
+              "id": "REQ-074"
+            },
+            {
+              "id": "REQ-075"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.808388",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_021",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-071\", \"REQ-072\", \"REQ-073\", \"REQ-074\", \"REQ-075\"], \"actual_ids\": [\"REQ-071\", \"REQ-072\", \"REQ-073\", \"REQ-074\", \"REQ-075\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.808410",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.808381",
+  "metadata": {}
+}

@@ -1,0 +1,105 @@
+{
+  "trace_id": "cd548f84-43b",
+  "task_id": "req_020",
+  "fault_type": "rag_drift",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-066"
+      },
+      {
+        "id": "REQ-067"
+      },
+      {
+        "id": "REQ-068"
+      },
+      {
+        "id": "REQ-069"
+      },
+      {
+        "id": "REQ-070"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "rag_drift"
+      },
+      "output_data": {
+        "corrupted_input": "Critical systems must have a Recovery Time Objective (RTO) of 4 hours.\nRecovery Point Objective (RPO) must not exceed 1 hour of data loss.\nBackups must be tested for restorability monthly.\nHistorical:"
+      },
+      "timestamp": "2026-05-04T00:21:11.808118",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Critical systems must have a Recovery Time Objective (RTO) of 4 hours.\nRecovery Point Objective (RPO) must not exceed 1 hour of data loss.\nBackups must be tested for restorability monthly.\nHistorical:"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-066"
+            },
+            {
+              "id": "REQ-067"
+            },
+            {
+              "id": "REQ-068"
+            },
+            {
+              "id": "REQ-069"
+            },
+            {
+              "id": "REQ-070"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.808122",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_020",
+    "fault_type": "rag_drift",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-066\", \"REQ-067\", \"REQ-068\", \"REQ-069\", \"REQ-070\"], \"actual_ids\": [\"REQ-066\", \"REQ-067\", \"REQ-068\", \"REQ-069\", \"REQ-070\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.808147",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.808115",
+  "metadata": {}
+}

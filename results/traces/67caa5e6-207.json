@@ -1,0 +1,105 @@
+{
+  "trace_id": "67caa5e6-207",
+  "task_id": "req_018",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "COM-026"
+      },
+      {
+        "id": "COM-027"
+      },
+      {
+        "id": "COM-028"
+      },
+      {
+        "id": "COM-029"
+      },
+      {
+        "id": "COM-030"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "Employees woking more than 8X hours per day rnuUst rAeceihYe vov2rtime pay.\nAnua1 1eavCe9nentitlement rnuksWt 7e mrnimurn 14 da for emp1oyee wth l-2 yeya ow servce.dMarniyOleavde muwtu be m6gnimm 9 co"
+      },
+      "timestamp": "2026-05-04T00:21:11.804263",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "Employees woking more than 8X hours per day rnuUst rAeceihYe vov2rtime pay.\nAnua1 1eavCe9nentitlement rnuksWt 7e mrnimurn 14 da for emp1oyee wth l-2 yeya ow servce.dMarniyOleavde muwtu be m6gnimm 9 co"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "COM-026"
+            },
+            {
+              "id": "COM-027"
+            },
+            {
+              "id": "COM-028"
+            },
+            {
+              "id": "COM-029"
+            },
+            {
+              "id": "COM-030"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.804266",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_018",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"COM-026\", \"COM-027\", \"COM-028\", \"COM-029\", \"COM-030\"], \"actual_ids\": [\"COM-026\", \"COM-027\", \"COM-028\", \"COM-029\", \"COM-030\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.804287",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.804258",
+  "metadata": {}
+}

@@ -1,0 +1,105 @@
+{
+  "trace_id": "59806714-e6a",
+  "task_id": "req_010",
+  "fault_type": "ocr_noise",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-031"
+      },
+      {
+        "id": "REQ-032"
+      },
+      {
+        "id": "REQ-033"
+      },
+      {
+        "id": "REQ-034"
+      },
+      {
+        "id": "REQ-035"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "ocr_noise"
+      },
+      "output_data": {
+        "corrupted_input": "ihesystem must pavJibde fll-text seear8hcrLosVw alldbcmJenzs.\nSeach 9esults rnustDed r0kedF by rleva3cew Qesig TTF-IDF scokNing.v\neulKmrnust be returned wt5i 2 secondspfrqueries uUdnddfer 100 harKcter"
+      },
+      "timestamp": "2026-05-04T00:21:11.793701",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "ihesystem must pavJibde fll-text seear8hcrLosVw alldbcmJenzs.\nSeach 9esults rnustDed r0kedF by rleva3cew Qesig TTF-IDF scokNing.v\neulKmrnust be returned wt5i 2 secondspfrqueries uUdnddfer 100 harKcter"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-031"
+            },
+            {
+              "id": "REQ-032"
+            },
+            {
+              "id": "REQ-033"
+            },
+            {
+              "id": "REQ-034"
+            },
+            {
+              "id": "REQ-035"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.793706",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_010",
+    "fault_type": "ocr_noise",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-031\", \"REQ-032\", \"REQ-033\", \"REQ-034\", \"REQ-035\"], \"actual_ids\": [\"REQ-031\", \"REQ-032\", \"REQ-033\", \"REQ-034\", \"REQ-035\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.793741",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.793696",
+  "metadata": {}
+}

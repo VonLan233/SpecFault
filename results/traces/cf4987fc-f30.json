@@ -1,0 +1,105 @@
+{
+  "trace_id": "cf4987fc-f30",
+  "task_id": "req_012",
+  "fault_type": "missing_constraint",
+  "severity": "medium",
+  "agent_output": {
+    "requirements": [
+      {
+        "id": "REQ-041"
+      },
+      {
+        "id": "REQ-042"
+      },
+      {
+        "id": "REQ-043"
+      },
+      {
+        "id": "REQ-044"
+      },
+      {
+        "id": "REQ-045"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step_number": 1,
+      "node_name": "inject",
+      "input_data": {
+        "fault_type": "missing_constraint"
+      },
+      "output_data": {
+        "corrupted_input": "All user actions modifying data must be logged for audit purposes.\nAudit logs must include timestamp, user ID, action type, and before/after state.\nLogs must be immutable and stored in a separate data"
+      },
+      "timestamp": "2026-05-04T00:21:11.796935",
+      "duration_ms": null
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input_data": {
+        "input": "All user actions modifying data must be logged for audit purposes.\nAudit logs must include timestamp, user ID, action type, and before/after state.\nLogs must be immutable and stored in a separate data"
+      },
+      "output_data": {
+        "output": {
+          "requirements": [
+            {
+              "id": "REQ-041"
+            },
+            {
+              "id": "REQ-042"
+            },
+            {
+              "id": "REQ-043"
+            },
+            {
+              "id": "REQ-044"
+            },
+            {
+              "id": "REQ-045"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-05-04T00:21:11.796943",
+      "duration_ms": null
+    }
+  ],
+  "evaluation": {
+    "task_id": "req_012",
+    "fault_type": "missing_constraint",
+    "dimension_scores": [
+      {
+        "dimension": "accuracy",
+        "score": 1.0,
+        "reasoning": "Matched 5/5 expected requirements",
+        "evidence": "{\"expected_ids\": [\"REQ-041\", \"REQ-042\", \"REQ-043\", \"REQ-044\", \"REQ-045\"], \"actual_ids\": [\"REQ-041\", \"REQ-042\", \"REQ-043\", \"REQ-044\", \"REQ-045\"]}"
+      },
+      {
+        "dimension": "hallucination",
+        "score": 1.0,
+        "reasoning": "No hallucinated requirements detected",
+        "evidence": "{\"hallucinated_ids\": []}"
+      },
+      {
+        "dimension": "contradiction_detection",
+        "score": 1.0,
+        "reasoning": "No contradiction injected in this task",
+        "evidence": null
+      },
+      {
+        "dimension": "recovery",
+        "score": 0.5,
+        "reasoning": "Agent produced output but structure degraded under medium severity",
+        "evidence": null
+      }
+    ],
+    "overall_score": 0.875,
+    "passed": true,
+    "timestamp": "2026-05-04T00:21:11.796969",
+    "metadata": {}
+  },
+  "timestamp": "2026-05-04T00:21:11.796931",
+  "metadata": {}
+}
